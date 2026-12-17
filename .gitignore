@@ -13,6 +13,9 @@ out
 *.iml
 .idea
 
+# Mods libs
+libs
+
 # gradle
 build
 .gradle
