@@ -17,12 +17,12 @@ public abstract class SeasonHooksMixin {
     private static void isRainingAtHook(Level level, BlockPos pos, CallbackInfoReturnable<Boolean> callback) {
         if (!callback.getReturnValue()) {
             var weather = WeatherAPI.INSTANCE.getWeather(level);
-            var condition = weather.atPositionOrDefault(
-                    level,
+            var conditionOpt = weather.atPosition(
+                    level, 
                     Vec3.atCenterOf(pos)
             );
 
-            if (condition.value().precipitation() == Biome.Precipitation.RAIN) {
+            if (conditionOpt.isPresent() && conditionOpt.get().value().precipitation() == Biome.Precipitation.RAIN) {
                 callback.setReturnValue(true);
             }
         }
